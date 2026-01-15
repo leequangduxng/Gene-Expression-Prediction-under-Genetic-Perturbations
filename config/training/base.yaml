@@ -1,0 +1,41 @@
+# Training basics
+batch_size: 128
+num_epochs: 200
+optimizer:
+  name: "adam"
+  lr: 1e-3
+  weight_decay: 1e-6
+  betas: [0.9, 0.999]
+
+# Scheduler (optional)
+scheduler:
+  name: "ReduceLROnPlateau"   # StepLR | CosineAnnealingLR | ReduceLROnPlateau | none
+  params:
+    mode: "min"
+    factor: 0.5
+    patience: 10
+    min_lr: 1e-6
+
+# Checkpointing & early stopping
+checkpoint:
+  enabled: true
+  save_best_only: true
+  monitor: "val/pearson"   # metric to monitor
+early_stopping:
+  enabled: true
+  patience: 30
+  monitor: "val/pearson"
+
+# Data loader
+num_workers: 8
+pin_memory: true
+
+# Metrics to compute during training/validation
+metrics:
+  - "pearson"
+  - "mse"
+  - "r2"
+
+# Misc
+seed: 42
+gradient_clip_norm: 5.0

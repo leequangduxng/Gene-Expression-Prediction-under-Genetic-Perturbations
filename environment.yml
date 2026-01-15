@@ -1,0 +1,21 @@
+name: gene-perturb
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - tqdm
+  - loguru
+  - pytorch
+  - torchvision
+  - torchaudio
+  - anndata
+  - scanpy
+  - pytest

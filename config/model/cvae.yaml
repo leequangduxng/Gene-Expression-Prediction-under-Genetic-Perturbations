@@ -1,0 +1,21 @@
+# Conditional VAE configuration (conditioned on perturbation + covariates such as cell type)
+name: "cvae"
+
+# Architecture
+input_dim: 5000
+latent_dim: 64
+condition_dim: 32            # embedding size for perturbation/cellcovariates
+encoder_hidden_sizes: [1024, 512]
+decoder_hidden_sizes: [512, 1024]
+activation: "relu"
+
+# Conditioning strategy
+condition_injection: "concat"  # concat | FiLM | cross-attention
+
+# Regularization & priors
+kl_weight: 1.0
+prior: "conditional_normal"    # prior may be conditioned on perturbation
+
+use_batchnorm: true
+dropout: 0.1
+weight_init: "kaiming"

@@ -1,0 +1,23 @@
+# Default experiment configuration — điểm khởi đầu cho mọi run.
+experiment_name: "gene_perturb_default"
+seed: 42
+device: "cuda"          # "cuda" or "cpu" (auto-detect in code if desired)
+precision: 32           # 16 to use mixed precision (requires code support)
+
+# Paths
+data_dir: "data/processed"
+raw_data_dir: "data/raw"
+results_dir: "results"
+checkpoints_dir: "results/checkpoints"
+
+# Components to load (strings match filenames under configs/model and configs/dataset)
+model_config: "vae"     # vae | cvae | scgen
+dataset_config: "norm_log1p"  # norm_log1p | raw_counts
+
+# Logging & checkpointing
+log_level: "INFO"
+save_every_epochs: 5
+max_checkpoints: 5
+
+# Overrides (empty by default)
+overrides: {}

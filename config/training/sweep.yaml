@@ -1,0 +1,13 @@
+# Hyperparameter sweep template (grid-style). Your sweep runner should parse this.
+sweep:
+  method: "grid"   # grid | random
+  parameters:
+    model.latent_dim: [32, 64, 128]
+    training.batch_size: [64, 128]
+    training.optimizer.lr: [1e-3, 5e-4, 1e-4]
+    model.kl_weight: [0.1, 0.5, 1.0]
+    model.prior: ["standard_normal", "graph_prior"]
+    seed: [11, 42, 123]
+notes: |
+  - Use sensible combinations for compute budget.
+  - If using a sweep manager (e.g., Optuna, WandB), convert accordingly.

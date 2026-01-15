@@ -1,0 +1,24 @@
+# Raw counts (minimal transformation)
+name: "raw_counts"
+
+raw_path: "data/raw/raw_counts.h5ad"
+processed_path: "data/processed/raw_counts_processed.h5ad"
+
+preprocessing:
+  filter_cells_min_counts: 500
+  filter_genes_min_cells: 5
+  normalize_total: null     # keep raw counts (null means no normalization)
+  log1p: false
+  highly_variable_genes:
+    use_hvg: false
+    n_top_genes: null
+
+gene_list: "data/gene_metadata/gene_list.txt"
+
+splits:
+  train_split_csv: "data/splits/train.csv"
+  val_split_csv: "data/splits/val.csv"
+  test_unseen_csv: "data/splits/test_unseen.csv"
+
+seed: 42
+cache: false

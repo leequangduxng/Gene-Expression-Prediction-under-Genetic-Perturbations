@@ -1,0 +1,22 @@
+# scGen-like model configuration (reference-based perturbation model)
+name: "scgen"
+
+# Architecture: encoder-decoder with perturbation vector transform
+input_dim: 5000
+latent_dim: 64
+perturb_embed_dim: 32
+encoder_hidden_sizes: [2048, 1024]
+decoder_hidden_sizes: [1024, 2048]
+activation: "relu"
+
+# scGen-specific hyperparams
+apply_perturb_in_latent: true
+perturb_transform_layers: [64, 64]  # MLP that maps perturbation embedding to latent shift
+
+# Regularization
+kl_weight: 0.5        # scGen variants may use lower KL
+l2_penalty: 1e-5
+
+use_batchnorm: true
+dropout: 0.1
+weight_init: "kaiming"

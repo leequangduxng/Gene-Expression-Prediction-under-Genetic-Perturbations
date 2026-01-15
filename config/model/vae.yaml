@@ -1,0 +1,20 @@
+# VAE baseline configuration
+name: "vae"
+
+# Architecture
+input_dim: 5000           # number of genes (adjust to your gene set)
+latent_dim: 64
+encoder_hidden_sizes: [1024, 512]
+decoder_hidden_sizes: [512, 1024]
+activation: "relu"        # relu | gelu | elu
+
+# Regularization & priors
+kl_weight: 1.0            # scale for KL term
+prior: "standard_normal"  # standard_normal | gmm | graph_prior
+
+# Optimization-related model flags
+use_batchnorm: true
+dropout: 0.1
+
+# Initialization
+weight_init: "kaiming"
